@@ -1,0 +1,21 @@
+package com.projectOne.projectOne;
+
+import javax.crypto.SecretKey;
+
+import org.junit.jupiter.api.Test;
+
+import io.jsonwebtoken.Jwts;
+import jakarta.xml.bind.DatatypeConverter;
+
+public class JwtSecurityTestClass {
+	
+	@Test
+	public void generateSecreKey()
+	{
+		SecretKey secretKey = Jwts.SIG.HS512.key().build();
+		String secretkey = DatatypeConverter.printHexBinary(secretKey.getEncoded());
+		
+		System.out.println("secretKey is "+secretkey);
+	}
+
+}
